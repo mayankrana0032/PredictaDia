@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>History — DiabetesAI</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0f;
+    --paper: #f8f6f1;
+    --cream: #f0ede4;
+    --red: #c0392b;
+    --green: #1a6b3a;
+    --muted: #7a7a7a;
+    --border: #d8d4c8;
+    --gold: #c9a84c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    background: var(--ink);
+    border-bottom: 3px solid var(--red);
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: white;
+    text-decoration: none;
+  }
+
+  .logo span { color: var(--red); }
+
+  .nav-links { display: flex; gap: 24px; align-items: center; }
+
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: white; }
+  .nav-links .active { color: white; }
+
+  /* PAGE */
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 64px 40px;
+  }
+
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 48px;
+  }
+
+  .page-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .page-label::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--red);
+  }
+
+  .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--ink);
+    letter-spacing: -1.5px;
+    line-height: 1.0;
+  }
+
+  .new-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 24px;
+    background: var(--ink);
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 3px;
+    transition: background 0.2s;
+  }
+
+  .new-btn:hover { background: var(--red); }
+
+  /* SUMMARY CARDS */
+  .summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 48px;
+  }
+
+  .sum-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 28px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sum-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+  }
+
+  .sum-card.total::before { background: var(--ink); }
+  .sum-card.high::before { background: var(--red); }
+  .sum-card.low::before { background: var(--green); }
+
+  .sum-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .sum-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .sum-card.high .sum-num { color: var(--red); }
+  .sum-card.low .sum-num { color: var(--green); }
+
+  /* TABLE */
+  .table-wrap {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .table-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 28px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .table-head-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .table-count {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead tr {
+    background: var(--ink);
+    color: white;
+  }
+
+  th {
+    padding: 14px 20px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-align: left;
+  }
+
+  td {
+    padding: 16px 20px;
+    font-size: 14px;
+    color: var(--ink);
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+
+  tbody tr {
+    transition: background 0.15s;
+  }
+
+  tbody tr:hover { background: var(--cream); }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 2px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  .badge.high {
+    background: #fee2e2;
+    color: #991b1b;
+  }
+
+  .badge.low {
+    background: #dcfce7;
+    color: #14532d;
+  }
+
+  .prob-cell {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .metric-val {
+    font-weight: 500;
+  }
+
+  .date-cell {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  /* EMPTY STATE */
+  .empty-state {
+    padding: 80px 40px;
+    text-align: center;
+  }
+
+  .empty-icon { font-size: 56px; margin-bottom: 20px; }
+
+  .empty-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+
+  .empty-sub {
+    font-size: 15px;
+    color: var(--muted);
+    font-weight: 300;
+    margin-bottom: 32px;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="/" class="logo">Diabetes<span>AI</span></a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/predict_page">Predict</a>
+    <a href="/history" class="active">History</a>
+    <a href="/logout">Logout</a>
+  </div>
+</nav>
+
+<!-- PAGE -->
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <div>
+      <div class="page-label">Records</div>
+      <h1 class="page-title">Prediction<br>History</h1>
+    </div>
+    <a href="/predict_page" class="new-btn">+ New Assessment</a>
+  </div>
+
+  <!-- SUMMARY CARDS -->
+  {% set total_count = data | length %}
+  {% set high_count = data | selectattr('prediction', 'equalto', 1) | list | length %}
+  {% set low_count = data | selectattr('prediction', 'equalto', 0) | list | length %}
+
+  <div class="summary">
+    <div class="sum-card total">
+      <div class="sum-label">Total Assessments</div>
+      <div class="sum-num">{{ total_count }}</div>
+    </div>
+    <div class="sum-card high">
+      <div class="sum-label">High Risk Results</div>
+      <div class="sum-num">{{ high_count }}</div>
+    </div>
+    <div class="sum-card low">
+      <div class="sum-label">Low Risk Results</div>
+      <div class="sum-num">{{ low_count }}</div>
+    </div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-wrap">
+    <div class="table-head">
+      <div class="table-head-title">All Records</div>
+      <div class="table-count">{{ total_count }} entries</div>
+    </div>
+
+    {% if data %}
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Glucose</th>
+          <th>BMI</th>
+          <th>Age</th>
+          <th>Blood Pressure</th>
+          <th>Result</th>
+          <th>Probability</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for d in data %}
+        <tr>
+          <td style="color:var(--muted); font-size:12px;">{{ loop.index }}</td>
+          <td class="metric-val">{{ d.input.Glucose }}</td>
+          <td class="metric-val">{{ d.input.BMI }}</td>
+          <td class="metric-val">{{ d.input.Age }}</td>
+          <td class="metric-val">{{ d.input.BloodPressure if d.input.BloodPressure else '—' }}</td>
+          <td>
+            {% if d.prediction == 1 %}
+            <span class="badge high">⚠ High Risk</span>
+            {% else %}
+            <span class="badge low">✓ Low Risk</span>
+            {% endif %}
+          </td>
+          <td class="prob-cell" style="color:{% if d.prediction == 1 %}var(--red){% else %}var(--green){% endif %}">
+            {{ d.probability | round(2) }}%
+          </td>
+          <td class="date-cell">{{ d.time.strftime("%d %b %Y, %H:%M") }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+      <div class="empty-icon">📋</div>
+      <div class="empty-title">No Records Yet</div>
+      <p class="empty-sub">You haven't made any predictions yet. Start your first assessment below.</p>
+      <a href="/predict_page" class="new-btn">Start First Assessment →</a>
+    </div>
+    {% endif %}
+  </div>
+
+</div>
+</body>
+</html>

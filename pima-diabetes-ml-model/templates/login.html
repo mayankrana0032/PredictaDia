@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — PIMA Predict</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #f0f4f8;
+}
+
+/* ── LEFT PANEL ── */
+.left {
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 56px;
+  min-height: 100vh;
+}
+
+.logo {
+  font-family: 'Poppins', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: #1a3c5e;
+  margin-bottom: 48px;
+}
+.logo span { color: #3182ce; }
+
+.form-tag {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #3182ce;
+  margin-bottom: 12px;
+}
+
+h2 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  color: #1a3c5e;
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #718096;
+  margin-bottom: 36px;
+}
+.subtitle a { color: #3182ce; text-decoration: none; font-weight: 500; }
+.subtitle a:hover { text-decoration: underline; }
+
+.error-box {
+  background: #fff5f5;
+  border: 1px solid #feb2b2;
+  color: #c53030;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.role-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #718096;
+  margin-bottom: 10px;
+}
+
+.role-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.role-opt input { display: none; }
+.role-opt span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #718096;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: #f7fafc;
+}
+.role-opt span:hover { border-color: #3182ce; color: #3182ce; background: #ebf8ff; }
+.role-opt input:checked + span {
+  border-color: #3182ce;
+  background: #ebf8ff;
+  color: #2b6cb0;
+  font-weight: 600;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #718096;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  color: #1a202c;
+  background: #f7fafc;
+  transition: all 0.2s;
+  outline: none;
+}
+.form-group input:focus {
+  border-color: #3182ce;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(49,130,206,0.12);
+}
+.form-group input::placeholder { color: #a0aec0; }
+
+.pw-wrap { position: relative; }
+.pw-wrap input { padding-right: 50px; }
+.pw-toggle {
+  position: absolute;
+  right: 14px; top: 50%;
+  transform: translateY(-50%);
+  background: none; border: none;
+  cursor: pointer; font-size: 18px;
+  color: #a0aec0;
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 15px;
+  background: #1a3c5e;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 8px;
+  letter-spacing: 0.02em;
+}
+.btn-submit:hover {
+  background: #2b6cb0;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(49,130,206,0.30);
+}
+
+.hint-box {
+  margin-top: 24px;
+  background: #f7fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 13px;
+  color: #718096;
+  line-height: 1.9;
+}
+.hint-box strong { color: #1a3c5e; }
+.hint-box code {
+  background: #ebf8ff;
+  color: #2b6cb0;
+  padding: 1px 7px;
+  border-radius: 5px;
+  font-family: monospace;
+  font-size: 12px;
+}
+
+/* ── RIGHT PANEL ── */
+.right {
+  background: #1a3c5e;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 56px;
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+.right::before {
+  content: '';
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(49,130,206,0.25), transparent 70%);
+  top: -150px; right: -100px;
+  pointer-events: none;
+}
+.right::after {
+  content: '';
+  position: absolute;
+  width: 350px; height: 350px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(99,179,237,0.15), transparent 70%);
+  bottom: -100px; left: -50px;
+  pointer-events: none;
+}
+
+.right-tag {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #63b3ed;
+  margin-bottom: 20px;
+  position: relative; z-index: 1;
+}
+
+.right h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 40px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.15;
+  margin-bottom: 48px;
+  position: relative; z-index: 1;
+}
+.right h3 span { color: #63b3ed; }
+
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  position: relative;
+  z-index: 1;
+}
+
+.feature-item { display: flex; gap: 18px; align-items: flex-start; }
+.feature-icon {
+  width: 48px; height: 48px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.feature-text h4 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 5px;
+}
+.feature-text p {
+  font-size: 13px;
+  color: rgba(255,255,255,0.50);
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  body { grid-template-columns: 1fr; }
+  .right { display: none; }
+  .left { padding: 40px 28px; }
+  h2 { font-size: 28px; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- LEFT: LOGIN FORM -->
+<div class="left">
+
+  <div class="logo">PIMA<span>.</span></div>
+
+  <div class="form-tag">Secure Access</div>
+  <h2>Welcome Back</h2>
+  <p class="subtitle">No account? <a href="/register">Create one →</a> &nbsp;·&nbsp; <a href="/">← Home</a></p>
+
+  {% if error %}
+  <div class="error-box">⚠️ {{ error }}</div>
+  {% endif %}
+
+  <form method="POST">
+
+    <div class="role-label">Select Role</div>
+    <div class="role-toggle">
+      <label class="role-opt">
+        <input type="radio" name="role" value="user" checked>
+        <span>👤 User</span>
+      </label>
+      <label class="role-opt">
+        <input type="radio" name="role" value="admin">
+        <span>🔑 Admin</span>
+      </label>
+    </div>
+
+    <div class="form-group">
+      <label>Username</label>
+      <input type="text" name="username"
+             placeholder="Enter your username"
+             required autocomplete="username">
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <div class="pw-wrap">
+        <input type="password" id="password" name="password"
+               placeholder="Enter your password"
+               autocomplete="current-password">
+        <button type="button" class="pw-toggle" onclick="togglePw()">👁</button>
+      </div>
+    </div>
+
+    <button type="submit" class="btn-submit">Sign In →</button>
+
+  </form>
+
+//
+
+</div>
+
+<!-- RIGHT: INFO PANEL -->
+<div class="right">
+
+  <div class="right-tag">Why Join</div>
+  <h3>Everything<br>you <span>need</span></h3>
+
+  <div class="features">
+    <div class="feature-item">
+      <div class="feature-icon">🩺</div>
+      <div class="feature-text">
+        <h4>AI Risk Assessment</h4>
+        <p>Instant diabetes risk predictions powered by Machine Learning trained on the PIMA dataset.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">📋</div>
+      <div class="feature-text">
+        <h4>Full History</h4>
+        <p>All your predictions are saved to MongoDB Atlas. Track your health risk changes over time.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">📊</div>
+      <div class="feature-text">
+        <h4>Visual Insights</h4>
+        <p>Compare your vitals to clinical norms with interactive charts after each prediction.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🔐</div>
+      <div class="feature-text">
+        <h4>Secure & Private</h4>
+        <p>Role-based access control keeps user and admin data completely separate and safe.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function togglePw() {
+  const pw = document.getElementById('password');
+  pw.type = pw.type === 'password' ? 'text' : 'password';
+}
+</script>
+
+</body>
+</html>

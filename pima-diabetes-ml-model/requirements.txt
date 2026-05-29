@@ -1,0 +1,9 @@
+flask
+pymongo
+joblib
+numpy
+pandas
+scikit-learn
+xgboost
+shap
+matplotlib
